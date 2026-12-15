@@ -147,6 +147,10 @@
   .foot { position: absolute; right: 5rem; bottom: 1.5rem; display: flex; gap: .8rem; z-index: 23; }
 
   /* carregamento */
+  .cfgb { justify-self: stretch; height: 2.7rem; border: 0; border-radius: .55rem; font: 600 1.08rem var(--ui); color: inherit; background: rgba(255,255,255,.1); cursor: pointer; } .cfgb:hover { background: rgba(255,255,255,.18); } .cfgb:focus-visible, .cfgb.padfocus { outline: none; background: #f2f4f1; color: #061012; }
+  #padcfg { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(120% 90% at 50% 34%, #123036 0%, #081618 46%, #040a0b 100%); } #padcfg.hidden, #padcfg .hidden { display: none; }
+  #padcfg svg { width: min(26rem, 60vw); height: auto; color: rgba(255,255,255,.32); } #padcfg svg .ok { color: rgba(63,232,195,.6); stroke: currentColor; } #padcfg svg .on { color: var(--acc); stroke: currentColor; fill: currentColor; }
+  #padcfg .pn { margin-top: 1.4rem; color: var(--dim); font-weight: 600; min-height: 1.4em; } #padcfg .pt { margin: .3rem 0 .4rem; font: 800 2rem/1.15 Syne, sans-serif; letter-spacing: -.02em; max-width: 24em; } #padcfg .ps { margin: 0 0 1.8rem; min-height: 1.5em; color: #e3ebe9; } #padcfg .pb { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
   #loading { position: fixed; inset: 0; z-index: 50; background: radial-gradient(120% 90% at 72% 40%, #123036 0%, #081618 46%, #040a0b 100%); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1.8rem; font: 600 1.15rem "Segoe UI Variable Text", "Segoe UI", sans-serif; color: var(--fg); } #loading .mark { font-size: 3.4rem; } #loading .bar { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: .4rem; display: block; background: rgba(255,255,255,.1); } #loading .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3d5bf0, var(--acc)); transition: width .2s; } #loading .sc2 .crest { height: 12rem; } #loading .sc2 > div { font: 800 1.7rem Syne, sans-serif; width: 20rem; }
   @media (max-aspect-ratio: 13/10) { .lead { left: 26rem; width: 22rem; } .fkr { display: none; } .t-teams { grid-template-columns: 1fr 4rem 1fr; } .side .crest { height: 9rem; } .t-pos { grid-template-columns: 15rem 1fr 15rem; gap: 1.4rem; } .tip { display: none; } .t-game, .t-set { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .lead.in > * { animation: none; } .mbtn, .pill, .card, .pl b { transition: none; } }
@@ -279,7 +283,9 @@
       <div class="opt" data-tip="A mira abranda quando passa pela baliza, para ser mais fácil parar no sítio certo."><span>Ajuda de mira no comando</span><span class="st"><i data-d="-1"></i><select id="s-passist"><option value="1">Sim</option><option value="0">Não</option></select><i data-d="1"></i></span></div>
       <div class="opt" data-tip="Sentes o remate, os postes, os golos e os duelos."><span>Vibração do comando</span><span class="st"><i data-d="-1"></i><select id="s-vib"><option value="1">Sim</option><option value="0">Não</option></select><i data-d="1"></i></span></div>
       <div class="opt" data-tip="Empurrar para a frente passa a olhar para baixo."><span>Inverter o eixo vertical</span><span class="st"><i data-d="-1"></i><select id="s-inv"><option value="0">Não</option><option value="1">Sim</option></select><i data-d="1"></i></span></div>
-      <div class="opt" data-tip="O pé com que rematas. Podes trocar a meio do jogo com F ou com o triângulo."><span>Pé preferido</span><span class="st"><i data-d="-1"></i><select id="s-foot"><option value="1">Direito</option><option value="-1">Esquerdo</option></select><i data-d="1"></i></span></div>
+      <div class="opt" data-tip="O pé com que rematas. Podes trocar a meio do jogo com F."><span>Pé preferido</span><span class="st"><i data-d="-1"></i><select id="s-foot"><option value="1">Direito</option><option value="-1">Esquerdo</option></select><i data-d="1"></i></span></div>
+      <div class="opt" data-tip="As letras que aparecem no jogo. Muda se o teu comando tiver outras."><span>Botões no ecrã</span><span class="st"><i data-d="-1"></i><select id="s-picons"><option value="0">Automático</option><option value="1">PlayStation</option><option value="2">Xbox</option><option value="3">Switch</option></select><i data-d="1"></i></span></div>
+      <div class="opt" data-tip="Para um comando que o jogo não conhece ou com botões trocados: carregas em cada um e o jogo aprende."><span>Comando com botões trocados?</span><button class="cfgb" id="s-pcfg">Configurar comando</button></div>
   </div><div class="tip"></div></div>
   <div class="tabp t-set" data-p="game"><div class="rows">
       <div class="opt" data-tip="A mancha mostra a zona provável do remate e mexe-se com o teu corpo. Sem mira, rematas só com o olhar."><span>Mira</span><span class="st"><i data-d="-1"></i><select id="s-guide"><option value="1">Ligada</option><option value="0">Só o olhar</option></select><i data-d="1"></i></span></div>
@@ -289,6 +295,11 @@
       <div class="opt" data-tip="O vento empurra a bola e é diferente em cada treino."><span>Vento</span><span class="st"><i data-d="-1"></i><select id="s-wind"><option value="1">Sim</option><option value="0">Não</option></select><i data-d="1"></i></span></div>
       <div class="opt" data-tip="O som da bola, do estádio e dos menus."><span>Volume</span><span class="rg"><input type="range" id="s-vol" min="0" max="1" step="0.05"><output></output></span></div>
   </div><div class="tip"></div></div>
+</div>
+
+<div id="padcfg" class="overlay nav hidden">
+  <div class="pdr"></div><div class="pn"></div><h1 class="pt"></h1><p class="ps"></p>
+  <div class="pb"><button class="pill" data-skip data-first>Não tem, saltar</button><button class="pill ghost hidden" data-reset>Voltar ao normal</button><button class="pill ghost" data-back>Cancelar</button></div>
 </div>
 
 <div id="pause" class="overlay nav hidden">
@@ -308,7 +319,7 @@
 
 <script>// carrega o jogo com barra de progresso; nos telemóveis avisa antes de gastar dados
 (() => {
-  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"game-c3fc0f24ad.js","t":1408078}], CASA = '';
+  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"game-c3b7007e54.js","t":1417389}], CASA = '';
   const $ = (id) => document.getElementById(id), txt = $('ltxt'), barra = $('lbar');
   const botao = (t, f) => { const b = document.createElement('button'); b.className = 'lbtn'; b.textContent = t; b.onclick = () => { b.remove(); f(); }; $('loading').append(b); };
   async function trazer(p, feito) {
@@ -327,7 +338,7 @@
     txt.textContent = 'A preparar o campo'; barra.style.width = '0';
     for (const b of blobs) await new Promise((r, x) => { const s = document.createElement('script'), u = URL.createObjectURL(b); s.onload = () => { URL.revokeObjectURL(u); r(); }; s.onerror = x; s.src = u; document.body.append(s); });
   }
-  if (matchMedia('(hover: none) and (pointer: coarse)').matches) { barra.parentNode.style.display = 'none'; txt.textContent = 'O Futgem joga-se com teclado ou comando. Abre este endereço num computador.'; botao('Tenho um comando', comecar); }
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches) { barra.parentNode.style.display = 'none'; txt.textContent = 'O Futgem joga-se com teclado ou comando. Abre este endereço num computador, ou liga um comando.'; botao('Tenho um comando', comecar); }
   else comecar();
 })();
 </script>
