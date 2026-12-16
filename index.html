@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#081618">
 <link rel="icon" type="image/png" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <link rel="preconnect" href="https://ricardo2792022929.github.io" crossorigin>
-<link rel="canonical" href="https://futgem1.web.app/">
-<meta property="og:type" content="website"><meta property="og:title" content="Futgem"><meta property="og:description" content="Jogo de futebol 3D no navegador: partidas 11 contra 11, primeira pessoa, treino livre e livres diretos. Grátis e sem instalar nada."><meta property="og:url" content="https://futgem1.web.app/"><meta property="og:image" content="https://ricardo2792022929.github.io/futgem/partilha.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fut-gem.web.app/">
+<meta property="og:type" content="website"><meta property="og:title" content="Futgem"><meta property="og:description" content="Jogo de futebol 3D no navegador: partidas 11 contra 11, primeira pessoa, treino livre e livres diretos. Grátis e sem instalar nada."><meta property="og:url" content="https://fut-gem.web.app/"><meta property="og:image" content="https://ricardo2792022929.github.io/futgem/partilha.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonte-6a1fa1f687.css" crossorigin>
 <style>
   :root { --fg: #f2f4f1; --dim: rgba(242,244,241,.62); --line: rgba(255,255,255,.14); --acc: #3fe8c3; --panel: rgba(12,15,13,.62); }
@@ -323,6 +323,11 @@
 <script>// carrega o jogo com barra de progresso; nos telemóveis avisa antes de gastar dados
 (() => {
   const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"cenario-e09bcc0de8.js","t":4353904},{"n":"game-358b6765b8.js","t":1473111}], CASA = '';
+  // quem vem do endereço antigo traz as suas definições; só se aceitam de lá e nunca por cima de outras
+  if (location.hash.startsWith('#defs=')) {
+    try { const [a, b] = JSON.parse(decodeURIComponent(location.hash.slice(6))); if (document.referrer.startsWith('https://futgem1.web.app/') && !localStorage.getItem('remates3d') && JSON.parse(a)) { localStorage.setItem('remates3d', a); if (b) localStorage.setItem('remates3d-fs', b); } } catch { /* sem definições: começa com as normais */ }
+    history.replaceState(null, '', location.pathname);
+  }
   const $ = (id) => document.getElementById(id), txt = $('ltxt'), barra = $('lbar');
   const botao = (t, f) => { const b = document.createElement('button'); b.className = 'lbtn'; b.textContent = t; b.onclick = () => { b.remove(); f(); }; $('loading').append(b); };
   async function trazer(p, feito) {
