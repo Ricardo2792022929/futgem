@@ -275,7 +275,7 @@
   <div class="bar"><button class="back skip" id="s-back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Definições</h2><div class="tabs" role="tablist"><button class="tab skip on" role="tab" data-t="img">Imagem</button><button class="tab skip" role="tab" data-t="cmd">Comandos</button><button class="tab skip" role="tab" data-t="game">Jogo</button></div></div>
   <div class="tabp t-set on" data-p="img"><div class="rows">
       <div class="opt" data-tip="Automática escolhe o melhor que o teu PC aguenta sem soluços. Ultra liga tudo: sombras mais nítidas, relva em 3D e brilho dos holofotes."><span>Qualidade dos gráficos</span><span class="st"><i data-d="-1"></i><select id="s-q"><option value="auto">Automática</option><option value="0">Baixa</option><option value="1">Média</option><option value="2">Alta</option><option value="3">Ultra</option></select><i data-d="1"></i></span></div>
-      <div class="opt" data-tip="100% é a resolução do teu ecrã. Acima disso fica mais nítido, mas pesa bastante mais."><span>Resolução</span><span class="st"><i data-d="-1"></i><select id="s-res"><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select><i data-d="1"></i></span></div>
+      <div class="opt" data-tip="100% é a resolução do teu ecrã. Acima disso fica mais nítido, mas pesa bastante mais: se o PC não aguentar 60 FPS, volta sozinho a 100%."><span>Resolução</span><span class="st"><i data-d="-1"></i><select id="s-res"><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select><i data-d="1"></i></span></div>
       <div class="opt" data-tip="O jogo baixa um pouco a resolução nos momentos mais pesados, para nunca soluçar."><span>Manter 60 imagens por segundo</span><span class="st"><i data-d="-1"></i><select id="s-dyn"><option value="1">Sim</option><option value="0">Não</option></select><i data-d="1"></i></span></div>
       <div class="opt" data-tip="Quanto maior, mais campo vês para os lados. Com valores baixos, tudo parece mais perto."><span>Campo de visão</span><span class="rg"><input type="range" id="s-fov" min="60" max="90" step="1"><output></output></span></div>
       <div class="opt" data-tip="Mostra um número pequeno no canto durante o jogo."><span>Mostrar imagens por segundo</span><span class="st"><i data-d="-1"></i><select id="s-fps"><option value="0">Não</option><option value="1">Sim</option></select><i data-d="1"></i></span></div>
@@ -322,7 +322,7 @@
 
 <script>// carrega o jogo com barra de progresso; nos telemóveis avisa antes de gastar dados
 (() => {
-  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"game-dc18cbad2a.js","t":1468976}], CASA = '';
+  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"game-ecba230a12.js","t":1469237}], CASA = '';
   const $ = (id) => document.getElementById(id), txt = $('ltxt'), barra = $('lbar');
   const botao = (t, f) => { const b = document.createElement('button'); b.className = 'lbtn'; b.textContent = t; b.onclick = () => { b.remove(); f(); }; $('loading').append(b); };
   async function trazer(p, feito) {
@@ -341,7 +341,9 @@
     txt.textContent = 'A preparar o campo'; barra.style.width = '0';
     for (const b of blobs) await new Promise((r, x) => { const s = document.createElement('script'), u = URL.createObjectURL(b); s.onload = () => { URL.revokeObjectURL(u); r(); }; s.onerror = x; s.src = u; document.body.append(s); });
   }
-  if (matchMedia('(hover: none) and (pointer: coarse)').matches) { barra.parentNode.style.display = 'none'; txt.textContent = 'O Futgem joga-se com teclado ou comando. Abre este endereço num computador, ou liga um comando.'; botao('Tenho um comando', comecar); }
+  // um PC com ecrã tátil também pode dizer que não tem rato: só conta como telemóvel se o aparelho for mesmo um
+  const ua = navigator.userAgent, movel = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (movel && matchMedia('(hover: none) and (pointer: coarse)').matches) { barra.parentNode.style.display = 'none'; txt.textContent = 'O Futgem joga-se com teclado ou comando. Abre este endereço num computador, ou liga um comando.'; botao('Tenho um comando', comecar); }
   else comecar();
 })();
 </script>
