@@ -3,6 +3,7 @@
 - **Corpos, caras, expressões e movimentos** (avatar.js, heads.js, rostos.js, parte de src/mocap.js): Microsoft Rocketbox, licença MIT (texto em baixo).
 - **Remates gravados** (parte de src/mocap.js): The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Uso livre.
 - **Fotografias** (fotos.js): relva (Grass004) e betão (Concrete034) da ambientCG; tecido (waffle_pique_cotton) e estádio a 360 graus (stadium_01) da Poly Haven. Licença CC0, domínio público.
+- **Cara do Ronaldo nos livres diretos** (cr7.js): This work is based on "Cristiano ronaldo modelo 3d" (https://sketchfab.com/3d-models/cristiano-ronaldo-modelo-3d-8c5ad4fd993b4e8881041b80068d1c9f) by franko981 (https://sketchfab.com/franko981) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Alterada: só a cabeça, com menos pontos, cabelo, pele, olhos e expressões refeitos. Sem ligação ao jogador, à Federação nem a marcas.
 
 ---
 
