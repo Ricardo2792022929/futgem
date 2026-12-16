@@ -217,7 +217,7 @@
     <kbd>Espaço</kbd>passar ao colega marcado (segurar = bola alta)<br>
     <kbd>E</kbd>passe nas costas da defesa · <kbd>Q</kbd>pedir a bola<br>
     <kbd>R</kbd>carrinho · <kbd>botão direito</kbd>concentrar a mira<br>
-    <kbd>Setas</kbd>efeito · <kbd>1</kbd>a <kbd>4</kbd>técnica · <kbd>F</kbd>trocar pé<br>
+    <kbd>Setas</kbd>efeito · <kbd>X</kbd>segurar ao rematar: trivela · <kbd>1</kbd>a <kbd>4</kbd>técnica · <kbd>F</kbd>trocar pé<br>
     <kbd>T</kbd>equipa defensiva / ofensiva · <kbd>H</kbd>esconder ajuda · <kbd>Esc</kbd>pausa
   </div><div id="help-kb">
     <kbd>WASD</kbd>mover · <kbd>Shift</kbd>correr · <kbd>Ctrl</kbd>devagar<br>
@@ -225,7 +225,7 @@
     a <b>mancha</b> é a zona provável do remate: larga no momento certo<br>
     <kbd>ENTER</kbd>ou <kbd>clique</kbd>segurar = intensidade, largar = rematar<br>
     <kbd>Setas</kbd>ponto de contacto = efeito (curva, folha seca, picada) · <kbd>Z</kbd>centrar<br>
-    <kbd>1</kbd>a <kbd>4</kbd>técnica · <kbd>F</kbd>trocar pé<br>
+    <kbd>X</kbd>segurar ao rematar: trivela · <kbd>1</kbd>a <kbd>4</kbd>técnica · <kbd>F</kbd>trocar pé<br>
     <kbd>X</kbd>repor bolas / repetir livre · <kbd>B</kbd>trazer bola · <kbd>Tab</kbd>vista aérea<br>
     <kbd>V</kbd>câmara atrás do jogador / olhos · <kbd>G</kbd>mostrar/esconder mira · 
     <kbd>H</kbd>esconder ajuda · <kbd>Esc</kbd>pausa
@@ -321,7 +321,7 @@
 
 <script>// carrega o jogo com barra de progresso; nos telemóveis avisa antes de gastar dados
 (() => {
-  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"game-4b58bc521a.js","t":1455076}], CASA = '';
+  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"game-8c622fcb21.js","t":1455510}], CASA = '';
   const $ = (id) => document.getElementById(id), txt = $('ltxt'), barra = $('lbar');
   const botao = (t, f) => { const b = document.createElement('button'); b.className = 'lbtn'; b.textContent = t; b.onclick = () => { b.remove(); f(); }; $('loading').append(b); };
   async function trazer(p, feito) {
