@@ -203,11 +203,13 @@
     <kbd>WASD</kbd>mover · <kbd>Shift</kbd>correr · duas vezes: adiantar a bola<br>
     <b>Com bola</b> <kbd>Espaço</kbd>passar · <kbd>E</kbd>passe em profundidade · <kbd>R</kbd>bola alta ou cruzar<br>
     <kbd>F</kbd>segurar e largar: rematar · <kbd>F</kbd>outra vez: rasteiro · depois <kbd>Espaço</kbd>finta<br>
-    com <kbd>C</kbd>remate colocado, passe tenso · com <kbd>Q</kbd>picar, passar e ir, desmarcar<br>
-    <kbd>X</kbd>proteger a bola<br>
+    com <kbd>C</kbd>remate colocado, passe tenso, cruzar rasteiro · com <kbd>Q</kbd>picar, passar e ir, desmarcar<br>
+    <kbd>Q</kbd>+ <kbd>C</kbd>+ <kbd>F</kbd>remate em força · com <kbd>X</kbd>trivela · <kbd>C</kbd>a receber: deixar passar<br>
+    <kbd>G</kbd>finta: em frente pedalada, de lado rolar, para trás puxar · com <kbd>Q</kbd>roleta · <kbd>X</kbd>proteger<br>
     <b>Sem bola</b> <kbd>Q</kbd>mudar de jogador · <kbd>Espaço</kbd>conter · <kbd>F</kbd>desarmar<br>
     <kbd>X</kbd>de frente · <kbd>R</kbd>carrinho · <kbd>C</kbd>colega pressiona · <kbd>E</kbd>guarda-redes sai<br>
-    <kbd>T</kbd>equipa defensiva / ofensiva · <kbd>H</kbd>esconder ajuda · <kbd>Esc</kbd>pausa
+    <kbd>1</kbd>pressão alta · <kbd>2</kbd>fora de jogo · <kbd>3</kbd>todos à área · <kbd>T</kbd>atitude<br>
+    <kbd>H</kbd>esconder ajuda · <kbd>Esc</kbd>pausa
   </div><div id="help-match">
     <kbd>WASD</kbd>mover · <kbd>Shift</kbd>correr · <kbd>Rato</kbd>olhar e mirar · <kbd>V</kbd>câmara<br>
     <kbd>ENTER</kbd>ou <kbd>clique</kbd>segurar e largar: rematar<br>
@@ -319,7 +321,7 @@
 
 <script>// carrega o jogo com barra de progresso; nos telemóveis avisa antes de gastar dados
 (() => {
-  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"game-46ad1dfdc0.js","t":1445827}], CASA = '';
+  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"game-caaf8fdade.js","t":1454855}], CASA = '';
   const $ = (id) => document.getElementById(id), txt = $('ltxt'), barra = $('lbar');
   const botao = (t, f) => { const b = document.createElement('button'); b.className = 'lbtn'; b.textContent = t; b.onclick = () => { b.remove(); f(); }; $('loading').append(b); };
   async function trazer(p, feito) {
