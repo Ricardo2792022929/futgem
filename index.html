@@ -325,7 +325,7 @@
 
 <script>// carrega o jogo com barra de progresso; nos telemóveis avisa antes de gastar dados
 (() => {
-  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"cenario-80e5089aa3.js","t":5215405},{"n":"game-9117296aa2.js","t":2164091}], CASA = '';
+  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"calheiros-0171800ea2.js","t":1458751},{"n":"cenario-80e5089aa3.js","t":5215405},{"n":"game-f91d1d1f41.js","t":2168992}], CASA = '';
   // quem vem do endereço antigo traz as suas definições; só se aceitam de lá e nunca por cima de outras
   if (location.hash.startsWith('#defs=')) {
     try { const [a, b] = JSON.parse(decodeURIComponent(location.hash.slice(6))); if (document.referrer.startsWith('https://futgem1.web.app/') && !localStorage.getItem('remates3d') && JSON.parse(a)) { localStorage.setItem('remates3d', a); if (b) localStorage.setItem('remates3d-fs', b); } } catch { /* sem definições: começa com as normais */ }
