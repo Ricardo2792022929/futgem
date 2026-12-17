@@ -242,6 +242,7 @@
 <div id="menu" class="overlay nav hidden">
   <span class="mark">FUT<i>GEM</i></span>
   <div id="rec"></div>
+  <button id="profileBadge" class="skip" hidden aria-label="Editar perfil"><img alt=""><b></b></button>
   <ul class="modes">
     <li class="mode on"><button class="mbtn" data-act="tv" data-m="tv">Partida casual</button></li>
     <li class="mode"><button class="mbtn" data-act="online" data-m="online">Modo online</button></li>
@@ -273,7 +274,8 @@
 </div>
 
 <div id="settings" class="overlay nav screen hidden">
-  <div class="bar"><button class="back skip" id="s-back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Definições</h2><div class="tabs" role="tablist"><button class="tab skip on" role="tab" data-t="img">Imagem</button><button class="tab skip" role="tab" data-t="cmd">Comandos</button><button class="tab skip" role="tab" data-t="game">Jogo</button></div></div>
+  <div class="bar"><button class="back skip" id="s-back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Definições</h2><div class="tabs" role="tablist"><button class="tab skip on" role="tab" data-t="img">Imagem</button><button class="tab skip" role="tab" data-t="cmd">Comandos</button><button class="tab skip" role="tab" data-t="game">Jogo</button><button class="tab skip" role="tab" data-t="profile">Perfil</button></div></div>
+  <div class="tabp pf-settings" data-p="profile"></div>
   <div class="tabp t-set on" data-p="img"><div class="rows">
       <div class="opt" data-tip="Automática escolhe o melhor que o teu PC aguenta sem soluços. Ultra liga tudo: sombras mais nítidas, relva em 3D e brilho dos holofotes."><span>Qualidade dos gráficos</span><span class="st"><i data-d="-1"></i><select id="s-q"><option value="auto">Automática</option><option value="0">Baixa</option><option value="1">Média</option><option value="2">Alta</option><option value="3">Ultra</option></select><i data-d="1"></i></span></div>
       <div class="opt" data-tip="Automática usa a maior nitidez que o teu PC aguenta em cada momento, até 150%. Se escolheres um valor, o jogo respeita-o. 100% é a resolução do teu ecrã."><span>Resolução</span><span class="st"><i data-d="-1"></i><select id="s-res"><option value="0">Automática</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select><i data-d="1"></i></span></div>
@@ -323,7 +325,7 @@
 
 <script>// carrega o jogo com barra de progresso; nos telemóveis avisa antes de gastar dados
 (() => {
-  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"cenario-80e5089aa3.js","t":5215405},{"n":"game-31112dd28c.js","t":2138108}], CASA = '';
+  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"cenario-80e5089aa3.js","t":5215405},{"n":"game-9d35308e7f.js","t":2154286}], CASA = '';
   // quem vem do endereço antigo traz as suas definições; só se aceitam de lá e nunca por cima de outras
   if (location.hash.startsWith('#defs=')) {
     try { const [a, b] = JSON.parse(decodeURIComponent(location.hash.slice(6))); if (document.referrer.startsWith('https://futgem1.web.app/') && !localStorage.getItem('remates3d') && JSON.parse(a)) { localStorage.setItem('remates3d', a); if (b) localStorage.setItem('remates3d-fs', b); } } catch { /* sem definições: começa com as normais */ }
