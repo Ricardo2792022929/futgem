@@ -177,6 +177,12 @@
   .pl.fix { cursor: default; text-align: center; } .pl.fix:hover b { transform: none; } .ttl { font-size: 1.5rem; margin: 0 0 .4rem; }
   #fps { position: fixed; right: 22px; bottom: 22px; font: 11px monospace; color: var(--dim); }
   #click { position: fixed; left: 50%; top: 58%; transform: translateX(-50%); font-size: 13px; letter-spacing: .2em; color: var(--fg); text-shadow: 0 1px 4px #000; }
+body.booting { background: linear-gradient(90deg, #041013 0%, #06171ded 35%, #06171d55 100%), url("partilha.jpg") center/cover no-repeat fixed; }
+  .booting #c { opacity:0 }
+  #loading.compact { inset:auto 0 0; align-items:flex-end; padding:0 2.4rem 1.15rem; background:transparent; pointer-events:none; font-size:.92rem; text-shadow:0 1px 5px #000; }
+  #loading.compact #ltop { display:none }
+  #loading.compact .bar { height:.24rem }
+
   .lbtn { font: 700 1rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: #061012; background: var(--fg); border: 0; border-radius: 99px; padding: .8em 1.6em; cursor: pointer; } #ltxt { max-width: 26em; padding: 0 1.2em; text-align: center; }
 </style>
 </head>
@@ -325,7 +331,7 @@
 
 <script>// carrega o jogo com barra de progresso; nos telemóveis avisa antes de gastar dados
 (() => {
-  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"calheiros-0171800ea2.js","t":1458751},{"n":"cenario-80e5089aa3.js","t":5215405},{"n":"game-1e71ea3b51.js","t":2177151}], CASA = '';
+  const PARTES = [{"n":"avatar-4e172a04e6.js","t":1280323},{"n":"heads-c5ccedf5f7.js","t":2641305},{"n":"fotos-1137dc2a69.js","t":2468608},{"n":"rostos-624c254b67.js","t":1055532},{"n":"cr7-1f4664acc7.js","t":1902989},{"n":"calheiros-0171800ea2.js","t":1458751},{"n":"cenario-80e5089aa3.js","t":5215405},{"n":"game-39ac7efc75.js","t":2179654}], CASA = '';
   // quem vem do endereço antigo traz as suas definições; só se aceitam de lá e nunca por cima de outras
   if (location.hash.startsWith('#defs=')) {
     try { const [a, b] = JSON.parse(decodeURIComponent(location.hash.slice(6))); if (document.referrer.startsWith('https://futgem1.web.app/') && !localStorage.getItem('remates3d') && JSON.parse(a)) { localStorage.setItem('remates3d', a); if (b) localStorage.setItem('remates3d-fs', b); } } catch { /* sem definições: começa com as normais */ }
@@ -333,22 +339,61 @@
   }
   const $ = (id) => document.getElementById(id), txt = $('ltxt'), barra = $('lbar');
   const botao = (t, f) => { const b = document.createElement('button'); b.className = 'lbtn'; b.textContent = t; b.onclick = () => { b.remove(); f(); }; $('loading').append(b); };
-  async function trazer(p, feito) {
-    const r = await fetch(CASA + p.n); if (!r.ok) throw Error(r.status);
-    if (!r.body) { const b = await r.blob(); feito(p.t); return b; }
-    const l = r.body.getReader(), c = [];
-    for (;;) { const { done, value } = await l.read(); if (done) break; c.push(value); feito(value.length); }
-    return new Blob(c, { type: 'text/javascript' });
+// Cada URL inclui o hash do conteúdo. O navegador pode reutilizar os ficheiros
+  // intactos e compilar o menu sem esperar pelas texturas e pelos jogadores.
+  function script(p, priority) {
+    return new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.crossOrigin = 'anonymous'; s.fetchPriority = priority;
+      s.onload = ok; s.onerror = () => { s.remove(); fail(Error(p.n)); };
+      s.src = CASA + p.n; document.head.append(s);
+    });
   }
   async function comecar() {
-    txt.textContent = 'A descarregar o jogo'; barra.parentNode.style.display = ''; barra.style.width = '0';
-    const total = PARTES.reduce((a, p) => a + p.t, 0); let feito = 0;
-    const mais = (n) => { feito += n; barra.style.width = Math.min(100, feito / total * 100).toFixed(1) + '%'; };
-    let blobs; try { blobs = await Promise.all(PARTES.map(async (p) => { for (let i = 0; ; i++) { let meu = 0; try { return await trazer(p, (n) => { meu += n; mais(n); }); } catch (e) { mais(-meu); if (i > 1) throw e; await new Promise((r) => setTimeout(r, 900 * (i + 1))); } } })); }
-    catch (e) { barra.parentNode.style.display = 'none'; txt.textContent = 'Não deu para descarregar o jogo. Verifica a tua internet.'; botao('Tentar outra vez', comecar); return; }
-    txt.textContent = 'A preparar o campo'; barra.style.width = '0';
-    for (const b of blobs) await new Promise((r, x) => { const s = document.createElement('script'), u = URL.createObjectURL(b); s.onload = () => { URL.revokeObjectURL(u); r(); }; s.onerror = x; s.src = u; document.body.append(s); });
+    txt.textContent = 'A abrir o Futgem'; barra.parentNode.style.display = ''; barra.style.width = '0';
+    const parts = Object.fromEntries(PARTES.map(p => [p.n.split('-')[0], p]));
+    const total = PARTES.reduce((n, p) => n + p.t, 0);
+    let bytes = 0, progress = 0, failed = false;
+    function update(k = progress) {
+      progress = Math.max(progress, k);
+      barra.style.width = Math.round(50 * (bytes / total + progress)) + '%';
+    }
+    function fail(e) {
+      if (failed) return;
+      failed = true; console.warn(e);
+      document.body.classList.remove('booting');
+      $('loading').classList.remove('hidden','compact');
+      barra.parentNode.style.display = 'none';
+      txt.textContent = 'Não foi possível carregar o jogo. Verifica a ligação.';
+      botao('Tentar outra vez', () => location.reload());
+    }
+    async function load(name) {
+      const part = parts[name];
+      for (let i=0;;i++) {
+        try { await script(part, name==='game'?'high':'low'); break; }
+        catch(e) { if (i===2) throw e; await new Promise(r=>setTimeout(r,500*(i+1))); }
+      }
+      bytes += part.t; update();
+    }
+    const boot = window.futgemBoot = { update, fail };
+    const game = load('game');
+    // Evita que os modelos ocupem toda a largura de banda antes do menu.
+    // Numa ligação rápida os pedidos seguintes saem logo que o menu abre.
+    const start = Promise.race([game, new Promise(r=>setTimeout(r,1100))]);
+    boot.photos = start.then(()=>Promise.all([load('fotos'),load('cenario')]));
+    // As cabeças adicionais dependem da ordem dos índices. Descarregar em
+    // paralelo, mas só as registar depois da lista de base e das expressões.
+    boot.models = start.then(()=>{
+      for(const name of ['cr7','calheiros']) {
+        const l=document.createElement('link');
+        l.rel='preload'; l.as='script'; l.crossOrigin='anonymous'; l.fetchPriority='low';
+        l.href=CASA+parts[name].n; document.head.append(l);
+      }
+      return Promise.all([load('avatar'),load('heads'),load('rostos')]);
+    }).then(()=>load('cr7')).then(()=>load('calheiros'));
+    Promise.all([game,boot.photos,boot.models]).catch(fail);
   }
+
   // um PC com ecrã tátil também pode dizer que não tem rato: só conta como telemóvel se o aparelho for mesmo um
   const ua = navigator.userAgent, movel = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (movel && matchMedia('(hover: none) and (pointer: coarse)').matches) { barra.parentNode.style.display = 'none'; txt.textContent = 'O Futgem joga-se com teclado ou comando. Abre este endereço num computador, ou liga um comando.'; botao('Tenho um comando', comecar); }
